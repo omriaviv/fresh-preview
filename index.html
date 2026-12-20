@@ -296,7 +296,7 @@
         <p class="count" id="result-count" aria-live="polite"></p>
         <div class="products" id="products"></div>
         <p class="empty" id="empty-state" hidden>לא מצאנו פריטים בסינון הזה. אפשר לבחור אפשרות אחרת או לנקות את הסינון.</p>
-        <p class="catalog-note">צבעי הכלים מצוינים לפי הקטלוג ואינם מעידים על זמינות במלאי. התמונות להמחשה: כל צמח ייחודי, וייתכנו הבדלים קלים בין גוון הכלי שבתמונה לכלי בפועל. אנטוריום דורש החלפת מים פעם בשבוע.</p>
+        <p class="catalog-note">צבעי הכלים אינם מעידים על זמינות במלאי. התמונות להמחשה: כל צמח ייחודי, וייתכנו הבדלים בגוונים. כלים אסימטריים מוצעים בשקוף בלבד, גם אם בתמונה מופיע כלי צבעוני. אנטוריום דורש החלפת מים פעם בשבוע.</p>
       </div>
     </section>
 
@@ -356,8 +356,8 @@
     const products = [
       { name: "פרש מונסטרה בועה ענק משודרג", size: "ענק", plants: ["מונסטרה"], vase: "בועה", colors: ["שקוף"], budget: "250-plus"},
       { name: "פרש מונסטרה בועה ענק", size: "ענק", plants: ["מונסטרה"], vase: "בועה", colors: ["שקוף"], budget: "250-plus"},
-      { name: "פרש מונסטרה גדול אסימטרי", size: "גדול", plants: ["מונסטרה"], vase: "אסימטרי", colors: ["חום", "שקוף"], budget: "150-200"},
-      { name: "פרש מונסטרה בינוני אסימטרי", size: "בינוני", plants: ["מונסטרה"], vase: "אסימטרי", colors: ["חום", "שקוף"], budget: "150-200"},
+      { name: "פרש מונסטרה גדול אסימטרי", size: "גדול", plants: ["מונסטרה"], vase: "אסימטרי", colors: ["שקוף"], budget: "150-200"},
+      { name: "פרש מונסטרה בינוני אסימטרי", size: "בינוני", plants: ["מונסטרה"], vase: "אסימטרי", colors: ["שקוף"], budget: "150-200"},
       { name: "פרש מונסטרה צילינדר בינוני", size: "בינוני", plants: ["מונסטרה"], vase: "צילינדר", colors: ["אפור עדין", "ירוק", "אפור", "ירוק עדין"], photo: "page-08-image-00" , budget: "150-200"},
       { name: "פרש מונסטרה שטוח", size: "בינוני", plants: ["מונסטרה"], vase: "שטוח", colors: ["שקוף"], photo: "page-09-image-00" , budget: "100-150"},
       { name: "פרש אנטוריום", size: "בינוני", plants: ["אנטוריום"], vase: "אסימטרי", colors: ["שקוף"], photo: "page-11-image-01", care: "הצמח הזה דורש החלפת מים פעם בשבוע." , budget: "150-200"},
@@ -368,8 +368,8 @@
       { name: "פרש סינגוניום ירוק אלאדין", size: "קטן", plants: ["סינגוניום"], vase: "אלאדין", colors: ["חום עדין", "צהוב עדין", "שקוף"], photo: "page-17-image-00" , budget: "under-100"},
       { name: "פרש מעורב ענק", size: "ענק", plants: ["פוטוס", "פוטוס לבן", "פיקטוס", "סינגוניום"], vase: "אגרטל גדול", colors: ["שקוף"], mixed: true, budget: "250-plus"},
       { name: "פרש מעורב גדול", size: "גדול", plants: ["פוטוס", "פוטוס לבן", "פיקטוס", "סינגוניום"], vase: "אגרטל גדול", colors: ["אדום", "כחול", "אפור עדין"], photo: "page-20-image-00", mixed: true , budget: "250-plus"},
-      { name: "פרש מעורב בינוני משודרג", size: "בינוני", plants: ["פוטוס", "פוטוס לבן", "סינגוניום"], vase: "אסימטרי", colors: ["כחול", "ירוק", "חום", "שקוף"], photo: "page-21-image-00", mixed: true , budget: "200-250"},
-      { name: "פרש פוטוס בינוני", size: "בינוני", plants: ["פוטוס"], vase: "אסימטרי", colors: ["כחול", "ירוק", "חום", "שקוף"], photo: "page-22-image-03" , budget: "150-200"},
+      { name: "פרש מעורב בינוני משודרג", size: "בינוני", plants: ["פוטוס", "פוטוס לבן", "סינגוניום"], vase: "אסימטרי", colors: ["שקוף"], photo: "page-21-image-00", mixed: true , budget: "200-250"},
+      { name: "פרש פוטוס בינוני", size: "בינוני", plants: ["פוטוס"], vase: "אסימטרי", colors: ["שקוף"], photo: "page-22-image-03" , budget: "150-200"},
       { name: "פרש מעורב בינוני", size: "בינוני", plants: ["פוטוס", "פוטוס לבן", "פיקטוס", "סינגוניום"], vase: "כלי מעוצב", colors: ["חום", "כחול", "ירוק"], photo: "page-23-image-00", mixed: true , budget: "150-200"},
       { name: "פרש פוטוס שטוח", size: "בינוני", plants: ["פוטוס"], vase: "שטוח", colors: ["שקוף"], photo: "page-24-image-00" , budget: "100-150"},
       { name: "פרש פוטוס ריבוע", size: "בינוני", plants: ["פוטוס"], vase: "ריבוע", colors: ["שקוף"], photo: "page-25-image-00" , budget: "100-150"},
@@ -418,7 +418,8 @@
     }
 
     fillFilter(filters.size, sizeOrder);
-    fillFilter(filters.plant, [...uniqueSorted(products.flatMap(product => product.plants)), "mixed"]);
+    const standalonePlants = products.filter(product => !product.mixed).flatMap(product => product.plants);
+    fillFilter(filters.plant, [...uniqueSorted(standalonePlants), "mixed"]);
     fillFilter(filters.vase, uniqueSorted(products.map(product => product.vase)));
 
     function createProduct(product, index) {
