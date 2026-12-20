@@ -90,6 +90,7 @@
     .count { min-block-size: 1.5em; margin-block-end: .7rem; color: var(--muted); }
     .products { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 1.15rem; }
     .product { display: flex; flex-direction: column; min-inline-size: 0; border-block-end: 1px solid var(--line); padding-block-end: .4rem; }
+    .product--text-only { align-self: start; border-block-start: 1px solid var(--line); }
     .product figure { position: relative; background: var(--paper); }
     .product-photo { inline-size: 100%; block-size: auto; aspect-ratio: 1; }
     .product figure figcaption { position: absolute; inset-block-start: .65rem; inset-inline-start: .65rem; padding: .1rem .5rem; background: var(--paper); color: var(--green-dark); font-size: .82rem; font-weight: 700; }
@@ -355,10 +356,10 @@
     document.getElementById("hero-photo").src = photoAssets["page-09-image-00"];
 
     const products = [
-      { name: "פרש מונסטרה בועה ענק משודרג", size: "ענק", plants: ["מונסטרה"], vase: "בועה", colors: ["שקוף"], photo: "page-09-image-00" , budget: "250-plus"},
-      { name: "פרש מונסטרה בועה ענק", size: "ענק", plants: ["מונסטרה"], vase: "בועה", colors: ["שקוף"], photo: "page-09-image-00" , budget: "250-plus"},
-      { name: "פרש מונסטרה גדול אסימטרי", size: "גדול", plants: ["מונסטרה"], vase: "אסימטרי", colors: ["חום", "שקוף"], photo: "page-09-image-00" , budget: "150-200"},
-      { name: "פרש מונסטרה בינוני אסימטרי", size: "בינוני", plants: ["מונסטרה"], vase: "אסימטרי", colors: ["חום", "שקוף"], photo: "page-09-image-00" , budget: "150-200"},
+      { name: "פרש מונסטרה בועה ענק משודרג", size: "ענק", plants: ["מונסטרה"], vase: "בועה", colors: ["שקוף"], budget: "250-plus"},
+      { name: "פרש מונסטרה בועה ענק", size: "ענק", plants: ["מונסטרה"], vase: "בועה", colors: ["שקוף"], budget: "250-plus"},
+      { name: "פרש מונסטרה גדול אסימטרי", size: "גדול", plants: ["מונסטרה"], vase: "אסימטרי", colors: ["חום", "שקוף"], budget: "150-200"},
+      { name: "פרש מונסטרה בינוני אסימטרי", size: "בינוני", plants: ["מונסטרה"], vase: "אסימטרי", colors: ["חום", "שקוף"], budget: "150-200"},
       { name: "פרש מונסטרה צילינדר בינוני", size: "בינוני", plants: ["מונסטרה"], vase: "צילינדר", colors: ["אפור עדין", "ירוק", "אפור", "ירוק עדין"], photo: "page-08-image-00" , budget: "150-200"},
       { name: "פרש מונסטרה שטוח", size: "בינוני", plants: ["מונסטרה"], vase: "שטוח", colors: ["שקוף"], photo: "page-09-image-00" , budget: "100-150"},
       { name: "פרש אנטוריום", size: "בינוני", plants: ["אנטוריום"], vase: "אסימטרי", colors: ["שקוף"], photo: "page-11-image-01", care: "הצמח הזה דורש החלפת מים פעם בשבוע." , budget: "150-200"},
@@ -367,7 +368,7 @@
       { name: "פרש סינגוניום ירוק שטוח", size: "בינוני", plants: ["סינגוניום"], vase: "שטוח", colors: ["שקוף"], photo: "page-15-image-00" , budget: "100-150"},
       { name: "פרש סינגוניום מעורב אלאדין", size: "קטן", plants: ["סינגוניום"], vase: "אלאדין", colors: ["שקוף"], photo: "page-16-image-00", mixed: true , budget: "under-100"},
       { name: "פרש סינגוניום ירוק אלאדין", size: "קטן", plants: ["סינגוניום"], vase: "אלאדין", colors: ["חום עדין", "צהוב עדין", "שקוף"], photo: "page-17-image-00" , budget: "under-100"},
-      { name: "פרש מעורב ענק", size: "ענק", plants: ["פוטוס", "פוטוס לבן", "פיקטוס", "סינגוניום"], vase: "אגרטל גדול", colors: ["שקוף"], photo: "page-20-image-00", mixed: true , budget: "250-plus"},
+      { name: "פרש מעורב ענק", size: "ענק", plants: ["פוטוס", "פוטוס לבן", "פיקטוס", "סינגוניום"], vase: "אגרטל גדול", colors: ["שקוף"], mixed: true, budget: "250-plus"},
       { name: "פרש מעורב גדול", size: "גדול", plants: ["פוטוס", "פוטוס לבן", "פיקטוס", "סינגוניום"], vase: "אגרטל גדול", colors: ["אדום", "כחול", "אפור עדין"], photo: "page-20-image-00", mixed: true , budget: "250-plus"},
       { name: "פרש מעורב בינוני משודרג", size: "בינוני", plants: ["פוטוס", "פוטוס לבן", "סינגוניום"], vase: "אסימטרי", colors: ["כחול", "ירוק", "חום", "שקוף"], photo: "page-21-image-00", mixed: true , budget: "200-250"},
       { name: "פרש פוטוס בינוני", size: "בינוני", plants: ["פוטוס"], vase: "אסימטרי", colors: ["כחול", "ירוק", "חום", "שקוף"], photo: "page-22-image-03" , budget: "150-200"},
@@ -426,16 +427,19 @@
       const article = document.createElement("article");
       article.className = "product";
 
-      const figure = document.createElement("figure");
-      const image = document.createElement("img");
-      image.className = "product-photo";
-      image.width = image.height = 720;
-      image.src = photoAssets[product.photo];
-      image.alt = product.name;
-      image.loading = index < 3 ? "eager" : "lazy";
-      figure.append(image);
-
-            article.append(figure);
+      if (product.photo) {
+        const figure = document.createElement("figure");
+        const image = document.createElement("img");
+        image.className = "product-photo";
+        image.width = image.height = 720;
+        image.src = photoAssets[product.photo];
+        image.alt = product.name;
+        image.loading = index < 3 ? "eager" : "lazy";
+        figure.append(image);
+        article.append(figure);
+      } else {
+        article.classList.add("product--text-only");
+      }
 
       const title = document.createElement("h3");
       title.textContent = product.name;
